@@ -50,8 +50,13 @@ rm -f echoserver.jar
 javac EchoServer.java
 jar cvfm echoserver.jar MANIFEST.MF *.class
 ```
+## Start it
+```
+➜  samples git:(master) ✗ java -jar echoserver.jar
+starting echo server on port: 10888
+```
 
-OK. We can know the information of the services. the port is **10888**, and the process can be identified by the name ***echoserver.jar***. 
+So far, we have made a jar services, its port is **10888**, and the process can be identified by the name ***echoserver.jar***. 
 
 # Make java as a supervisor services  
 ##echoserver.ini , put this ini into /etc/supervisor.d/
