@@ -78,9 +78,9 @@ And then restart supervisord. Keep the program service is stopped before restart
 # supervisorctl status
 echoserver                      RUNNING   pid 3191, uptime 0:00:21
 ```
-It is advised to try the start/stop commands in supervisorctl some times to make sure the process status is in your control.
+It is advised to try the start/stop commands in supervisorctl several times to make sure the process status is in your control.
 ```
-# supervisorctl stop echoservice
+# supervisorctl start echoservice
 # supervisorctl stop echoservice
 # supervisorctl restart echoservice
 ```
@@ -96,7 +96,7 @@ use_pname=echoserver.jar
 ###The supervisor service name here. steve will call supervisorctl commands such as ***supervisorctl start $supervisor_name*** 
 supervisor_name=echoserver
 ###sleep N second for next checking
-sleep_time=2
+sleep_time=20
 ### How many times need to check
 retry_time=5
 ### use kill in N times checking
@@ -105,11 +105,110 @@ forcekill=1
 forcekill9=3
 ```
 It means these:
-1. We have a service named "echoserver" in system;
-2. The service use 10888 port, and with "echoservice.jar" in its process name.
-3. We can find a supervisor service named "echoserver" too.
-4. When check status failed, we will wait 2s for the next checking.
-5. Steve will retry 5 times at the most.
-6. In the second(forcekill=1) checking process, if the process is running steve will kill the process, with signal 15, and goto next checking
-7. In the forth(forcekill9=3) checking process, if the process is running still, steve will kill the process forcely, with signal 9 and then go to next checking.
+1 We have a service named "echoserver" in system;
+2 The service use 10888 port, and with "echoservice.jar" in its process name.
+3 We can find a supervisor service named "echoserver" too.
+4 When check status failed, we will wait 20s for the next checking.
+5 Steve will retry 5 times at the most.
+6 In the second(forcekill=1) checking process, if the process is running steve will kill the process, with signal 15, and goto next checking
+7 In the forth(forcekill9=3) checking process, if the process is running still, steve will kill the process forcely, with signal 9 and then go to next checking.
 
+##Steve command example and outputs
+stop command
+```
+# ./steve.sh -s echoserver -k stop
+DEBUG.   Checking port 10888...
+DEBUG.   Port 10888 #{27030} is used
+SUCCESS. Checked: Port 10888 #{27030} is running.
+DEBUG.   Checking pname...
+DEBUG.   Process named echoserver.jar #{27030} exists
+INFO.    Checked process: echoserver.jar is running.
+DEBUG.   Checking supervisor...
+DEBUG.   ===Stoping...===
+CMD.      supervisorctl stop echoserver
+INFO.    Supervisorctl return: echoserver: stopped
+DEBUG.   Checking after stop...
+DEBUG.   Sleeping... 20, Loop 0
+DEBUG.   Port 10888 is free
+SUCCESS. Check port 10888 success.
+DEBUG.   Process named echoserver.jar does NOT exists
+SUCCESS. Check process name echoserver.jar success.
+SUCCESS. === The 'echoserver' has been stopped. ===
+```
+start command
+```
+#./steve.sh -s echoserver -k start
+DEBUG.   Port 10888 is free
+DEBUG.   Process named echoserver.jar does NOT exists
+CMD.      supervisorctl status echoserver
+INFO.    The previously status is STOPPED
+DEBUG.   ===Starting...===
+CMD.      supervisorctl start echoserver
+INFO.    Supervisorctl return: echoserver: started
+DEBUG.   Checking after started...
+DEBUG.   Sleeping... 20, Loop 0
+DEBUG.   OK. Supervisor process echoserver started
+DEBUG.   Port 10888 is free
+WARNING. check port 10888 failed.
+DEBUG.   Process named echoserver.jar #{27184} exists
+SUCCESS. process name echoserver.jar #27184 is running
+DEBUG.   Sleeping... 20, Loop 1
+DEBUG.   OK. Supervisor process echoserver started
+DEBUG.   Port 8080 #{27184} is used
+SUCCESS. Port 8080 started
+DEBUG.   Process named echoserver.jar #{27184} exists
+SUCCESS. process name echoserver.jar #27184 is running
+SUCCESS. ===== OK. service 'echoserver' started. =====
+```
+
+restart command with killing
+```
+# ./steve.sh -s tomcat -k restart
+INFO.    === Step1 Stoping...===
+DEBUG.   Checking port 8000...
+DEBUG.   Port 8000 #{1397} is used
+SUCCESS. Checked: Port 8000 #{1397} is running.
+DEBUG.   Checking pname...
+DEBUG.   Process named tomcat #{1397} exists
+INFO.    Checked process: tomcat is running.
+DEBUG.   Checking supervisor...
+DEBUG.   ===Stoping...===
+CMD.      supervisorctl stop tomcat
+INFO.    Supervisorctl return: tomcat: stopped
+DEBUG.   Checking after stop...
+DEBUG.   Sleeping... 20, Loop 0
+DEBUG.   Port 8000 is free
+SUCCESS. Check port 8000 success.
+DEBUG.   Process named tomcat #{1397} exists
+WARNING. Check process name tomcat 1397 is still running.
+DEBUG.   Sleeping... 20, Loop 1
+DEBUG.   Port 8000 is free
+SUCCESS. Check port 8000 success.
+DEBUG.   Process named tomcat #{1397} exists
+WARNING. Check process name tomcat 1397 is still running.
+WARNING. Use Kill TERM to stop the process 1397 named tomcat
+DEBUG.   Sleeping... 20, Loop 2
+DEBUG.   Port 8000 is free
+SUCCESS. Check port 8000 success.
+DEBUG.   Process named tomcat does NOT exists
+SUCCESS. Check process name tomcat success.
+SUCCESS. === The 'tomcat' has been stopped. ===
+INFO.
+INFO.
+INFO.    === Step2 Then Starting...===
+DEBUG.   Port 8000 is free
+DEBUG.   Process named tomcat does NOT exists
+CMD.      supervisorctl status tomcat
+INFO.    The previously status is STOPPED
+DEBUG.   ===Starting...===
+CMD.      supervisorctl start tomcat
+INFO.    Supervisorctl return: tomcat: started
+DEBUG.   Checking after started...
+DEBUG.   Sleeping... 20, Loop 0
+DEBUG.   OK. Supervisor process tomcat started
+DEBUG.   Port 8000 #{27458} is used
+SUCCESS. Port 8000 started
+DEBUG.   Process named tomcat #{27458} exists
+SUCCESS. process name tomcat #27458 is running
+SUCCESS. ===== OK. service 'tomcat' started. =====
+```
