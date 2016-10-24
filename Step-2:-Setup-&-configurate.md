@@ -218,3 +218,5 @@ DEBUG.   Process named tomcat #{27458} exists
 SUCCESS. process name tomcat #27458 is running
 SUCCESS. ===== OK. service 'tomcat' started. =====
 ```
+### Next
+[Step 3: More configuration](./Step-3:-More-configuration#jar)
