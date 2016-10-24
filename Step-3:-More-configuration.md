@@ -118,4 +118,5 @@ forcekill9=3
 ***"MyTestServer" in environment and use_pname should match with the server name set in weblogic config.xml file.***
 
 
-
+### Next
+ [Step 4: Samples of output](./Step-4:-Samples-of-output)
