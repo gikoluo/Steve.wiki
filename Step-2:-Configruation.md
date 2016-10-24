@@ -1,8 +1,8 @@
 I will create a common jar service to show that how to use steve step by step. I also list the configuration files for vary type of service.
 
-# Step 1. Make a java service
+## 1. Make a java service
 You can get these sample codes from the git: [gikoluo/Steve](https://github.com/gikoluo/Steve/wiki)
-##EchoServer.java
+### EchoServer.java
 ```java
 import java.io.IOException;
 import java.io.InputStream;
@@ -38,19 +38,20 @@ public class EchoServer {
     }
 }
 ```
-##MANIFEST.MF
+### MANIFEST.MF
 ```
 Main-Class: EchoServer
 Manifest-Version: 1.0
 Created-By: 1.8.0_25 (Oracle Corporation)
 ```
-## build.sh . Then make those code to a jar file name "echoserver.jar".
+### build.sh
+Then make codes to a executable jar file named "echoserver.jar".
 ```bash
 # rm -f echoserver.jar
 # javac EchoServer.java
 # jar cvfm echoserver.jar MANIFEST.MF *.class
 ```
-## Start the service
+### Start the service
 ```
 ➜  samples git:(master) ✗ java -jar echoserver.jar
 starting echo server on port: 10888
@@ -59,8 +60,9 @@ NOTICE. This service won't quit until you interrupt it. It is important to be a 
 
 So far, we have made a jar services, its port is **10888**, and the process can be identified by the name ***echoserver.jar***. 
 
-# Step 2. Make this java program as a supervisord service
-##echoserver.ini . This is the configuration for supervisor, put it into /etc/supervisor.d/
+## 2. Make the java program as a supervisord service
+### echoserver.ini
+This is the configuration for supervisor, put it into /etc/supervisor.d/
 ```
 [program:echoserver]
 command=/usr/local/bin/java -jar /data/giko/steve/sample/hello.jar
@@ -85,8 +87,10 @@ It is advised to try the start/stop commands in supervisorctl several times to m
 # supervisorctl restart echoservice
 ```
 
-# Step 3. Use steve to make the status more safety.
-##echoserver.conf , This is the configuration for steve command, put this conf into steve/sa/config/echoserver.conf. 
+## 3. Setup steve to make the start or stop actions more safety.
+
+### echoserver.conf  
+This is the steve command configuration for echoserver, put this file into steve/sa/config/echoserver.conf. 
 ```
 [echoserver]
 ###set the port here. You have to check the port manually.
@@ -104,16 +108,17 @@ forcekill=1
 ### use kill -9 in N times checking
 forcekill9=3
 ```
-It means these:
-1 We have a service named "echoserver" in system;
-2 The service use 10888 port, and with "echoservice.jar" in its process name.
-3 We can find a supervisor service named "echoserver" too.
-4 When check status failed, we will wait 20s for the next checking.
-5 Steve will retry 5 times at the most.
-6 In the second(forcekill=1) checking process, if the process is running steve will kill the process, with signal 15, and goto next checking
-7 In the forth(forcekill9=3) checking process, if the process is running still, steve will kill the process forcely, with signal 9 and then go to next checking.
+It means:
 
-##Steve command example and outputs
+1. We have a service named "echoserver" in system;
+2. The service use 10888 port, and with "echoservice.jar" in its process name.
+3. We can find a supervisor service named "echoserver" too.
+4. When check status failed, we will wait 20s for the next checking.
+5. Steve will retry 5 times at the most.
+6. In the second(forcekill=1) checking process, if the process is running steve will kill the process, with signal 15, and goto next checking
+7. In the forth(forcekill9=3) checking process, if the process is running still, steve will kill the process forcely, with signal 9 and then go to next checking.
+
+## 4. Steve command example and outputs  
 stop command
 ```
 # ./steve.sh -s echoserver -k stop
