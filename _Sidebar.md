@@ -1,11 +1,11 @@
 * [Home](https://github.com/gikoluo/Steve/wiki)
-* [Step 1: Install](https://github.com/gikoluo/Steve/wiki/Step1:-Install)
-* [Step 2: Configuration](https://github.com/gikoluo/Steve/wiki/Step-2:-Configruation)
-* Step 3: Configuration
-    * jar process 
-    * tomcat
-    * weblogic
+* [Step 1: Install](./Step1:-Install)
+* [Step 2: Configuration](./Step-2:-Configruation)
+* [Step 3: More configuration](./Step-3:-More-configuration#jar)
+    * [jar](./Step-3:-More-configuration#jar)
+    * [tomcat](./Step-3:-More-configuration#tomcat)
+    * [weblogic](./Step-3:-More-configuration#weblogic)
     * uwsgi
     * daemon
-* Run
+
     
