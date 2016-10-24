@@ -1,9 +1,11 @@
 #Install supervisor
 1 Install
+
 ```
  yum install python-setuptools
  easy_install -U supervisor
 ```
+
 2 Configuration supervisord
   Add these lines in the bottom of supervisor.conf. Separating the configuration for each services is always a good practice.
 ```
@@ -16,6 +18,7 @@ supervisord.conf
 [include]
 files = /etc/supervisor.d/*.ini
 ```
+
 3 Start supervisord
 ```
  supervisord
@@ -24,7 +27,7 @@ files = /etc/supervisor.d/*.ini
 > See http://supervisord.org/installing.html for more
 
 #Install Steve
-1. Get the code
+Get the code from github. No building needed
 ```
  git clone https://github.com/gikoluo/Steve
 ```
