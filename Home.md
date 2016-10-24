@@ -2,8 +2,18 @@ Welcome to the Steve wiki!
 
 # What is Steve ?
 
-Steve is a utility tool for System Administrator to start/stop/restart the services for safety and reliability. 
-Steve will check the status of services port, process name, process id when you try to start or stop the services.
+Steve是一个有用的运维管理脚本，用于启停进程。启停前后，均会对进程关联进程进行检查，确保进程被完全关闭，也确保进程被正确启动。 对于顽固进程特别有效！ 功能：
+
+* 服务安全启动
+* 服务安全关闭
+* 监控服务状态
+* 自动重启服务。 当服务意外蹦了的时候，自动重启之
+* 以及Supervisord提供的管理服务的WEB工具
+
+使用Steve后，可有效避免以下运维错误：
+* 服务未能有效启动。 启动或重启脚本运行后，没有有效的监控服务是否真的正常启动了。
+* 服务未能有效关闭。 可能已经运行shutdown，但进程、端口可能尚未完全关闭。
+* 服务被多次启动。前服务未被正常关闭，但又新启动了服务。导致服务重复启动，造成业务异常。
 
 
 ### Next 
