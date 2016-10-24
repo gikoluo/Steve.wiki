@@ -31,3 +31,7 @@ Get the code from github. No building needed
 ```
  git clone https://github.com/gikoluo/Steve
 ```
+
+
+### Next 
+ [Step 2: Configuration](./Step-2:-Setup-&-configurate)
