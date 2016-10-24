@@ -80,11 +80,12 @@ And then restart supervisord. Keep the program service is stopped before restart
 # supervisorctl status
 echoserver                      RUNNING   pid 3191, uptime 0:00:21
 ```
-It is advised to try the start/stop commands in supervisorctl several times to make sure the process status is in your control.
+It is advised to try the supervisorctl commands several times to make sure the process is in your control.
 ```
 # supervisorctl start echoservice
 # supervisorctl stop echoservice
 # supervisorctl restart echoservice
+# ps aux | grep echoservice  # for status checking
 ```
 
 ## 3. Setup steve to make the start or stop actions more safety.
