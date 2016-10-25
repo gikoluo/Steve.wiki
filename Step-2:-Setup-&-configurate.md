@@ -73,10 +73,10 @@ autorestart=true
 stderr_logfile=/data/giko/steve/sample/logs/%(program_name)s.err.log
 stdout_logfile=/data/giko/steve/sample/logs/%(program_name)s.out.log
 ```
-And then restart supervisord. Keep the program service is stopped before restart supervisord.
+And then reload the supervisord.
 ```
-# killall supervisord
-# supervisord
+# supervisorctl reread
+# supervisorctl update
 # supervisorctl status
 echoserver                      RUNNING   pid 3191, uptime 0:00:21
 ```
