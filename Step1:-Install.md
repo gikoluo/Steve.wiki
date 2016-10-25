@@ -26,6 +26,10 @@ files = /etc/supervisor.d/*.ini
 ```
 > See http://supervisord.org/installing.html for more
 
+4 Autostart supervisord  
+ There are user-contributed scripts for various operating systems at: https://github.com/Supervisor/initscripts
+ 
+
 #Install Steve
 Get the code from github. No building needed
 ```
