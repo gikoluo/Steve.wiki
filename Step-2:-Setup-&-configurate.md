@@ -94,7 +94,7 @@ It is advised to try the supervisorctl commands several times to make sure the p
 This is the steve command configuration for echoserver, put this file into steve/sa/config/echoserver.conf. 
 ```
 [echoserver]
-###set the listen port here. multiply ports can be seperated by ';'. e.g. **10888;6099** 
+###set the listen port here. multiply ports can be seperated by ';'. e.g. 10888;6099
 use_port=10888
 ###set the pname here. I will check the processname which contains this.
 use_pname=echoserver.jar
